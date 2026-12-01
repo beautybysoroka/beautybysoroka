@@ -80,8 +80,31 @@ footer {
 }
 @media (max-width: 768px) {
   .footer__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    reading-flow: grid-rows;
+    width: calc(100% - 32px);
+    align-items: start;
+    gap: 16px 12px;
 
-    flex-direction: column;
+    a {
+      height: auto;
+      gap: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a[href^="https://www.instagram.com/"] {
+      grid-area: 2 / 1;
+    }
+
+    a[href^="https://t.me/"] {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
   }
 }
 </style>

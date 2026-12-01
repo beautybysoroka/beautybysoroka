@@ -10,30 +10,40 @@ const currentCurrency = ref<Currency>('dkk')
 const dictStore = useDictionaryStore()
 const { isDanish, dict } = storeToRefs(dictStore)
 
-const prices = {
-  dkk: [
-    { title: 'Makeup / Hairstyle', price: '1500 dkk' },
-    { title: 'Makeup plus hair', price: '2300 dkk' },
-    { title: 'Bride + 1 Bridesmaid ', price: '3400 dkk' },
-    { title: 'Bride + 2 Bridesmaids ', price: '4500 dkk' },
-    { title: 'Bride + 3 Bridesmaids ', price: '5600 dkk' },
-    { title: 'Arrival before 8am', price: '300 dkk' },
-    { title: 'Arrival before 7am', price: '600 dkk' },
-    { title: 'Areas not in greater CPH', price: 'DM me' },
-    { title: 'Other cities in Europe', price: 'DM me' }
-  ],
-  euro: [
-    { title: 'Makeup / Hairstyle', price: '200 €' },
-    { title: 'Makeup plus hair', price: '300 €' },
-    { title: 'Bride + 1 Bridesmaid', price: '450 €' },
-    { title: 'Bride + 2 Bridesmaid', price: '600 €' },
-    { title: 'Bride + 3 Bridesmaid', price: '750 €' },
-    { title: 'Arrival before 8am', price: '40 €' },
-    { title: 'Arrival before 7am', price: '80 €' },
-    { title: 'Areas not in greater CPH', price: 'DM me' },
-    { title: 'Other cities in Europe', price: 'DM me' }
-  ]
-}
+const bridalPackages = [
+  { title: 'The Grace', en: 'Bridal makeup and hairstyling · up to 3 hours', da: 'Brudemakeup og hårstyling · op til 3 timer', dkk: 3200, euro: 430 },
+  { title: 'The Atelier', en: 'Up to 3 hours on the wedding day + bridal trial', da: 'Op til 3 timer på bryllupsdagen + prøvemakeup og -hårstyling', dkk: 5500, euro: 730 },
+  { title: 'The Harmony', en: 'Makeup and hairstyling for the bride and one guest · up to 5 hours', da: 'Makeup og hårstyling til bruden og én gæst · op til 5 timer', dkk: 4700, euro: 630 },
+  { title: 'The Muses', en: 'Makeup and hairstyling for the bride and two guests · up to 7 hours', da: 'Makeup og hårstyling til bruden og to gæster · op til 7 timer', dkk: 6200, euro: 830 },
+  { title: 'The Icon', en: 'Up to 6 hours on the wedding day, including 3 hours of assistance. Bridal trial included.', da: 'Op til 6 timer på bryllupsdagen, heraf 3 timers assistance. Prøvemakeup og -hårstyling er inkluderet.', dkk: 7300, euro: 980 },
+  { title: 'The Couture', en: 'Up to 9 hours on the wedding day, including up to 6 hours of assistance and a look change. Bridal trial included.', da: 'Op til 9 timer på bryllupsdagen, heraf op til 6 timers assistance og et skift af look. Prøvemakeup og -hårstyling er inkluderet.', dkk: 9000, euro: 1200 },
+  {
+    title: 'The Voyage',
+    en: 'Up to 9 hours on the wedding day, including up to 6 hours of assistance and a look change. Makeup and hairstyling for the welcome dinner included.',
+    da: 'Op til 9 timer på bryllupsdagen, heraf op til 6 timers assistance og et skift af look. Makeup og hårstyling til velkomstmiddagen er inkluderet.',
+    note: { en: 'Travel and accommodation quoted separately.', da: 'Transport og ophold beregnes separat.' },
+    dkk: 9000,
+    euro: 1200
+  }
+]
+
+const bridalServices = [
+  { en: 'Additional guest — makeup & hairstyling', da: 'Ekstra gæst — makeup og hårstyling', dkk: 1700, euro: 225 },
+  { en: 'Additional guest — makeup', da: 'Ekstra gæst — makeup', dkk: 950, euro: 125 },
+  { en: 'Additional guest — hairstyling', da: 'Ekstra gæst — hårstyling', dkk: 950, euro: 125 },
+  { en: 'Groom makeup & hairstyling', da: 'Makeup og hårstyling til brudgommen', dkk: 600, euro: 80 },
+  { en: 'Additional bridal assistance (per hour)', da: 'Ekstra assistance til bruden (pr. time)', dkk: 600, euro: 80 },
+  { en: 'Bridal makeup & hair trial', da: 'Prøvemakeup og -hårstyling til bruden', dkk: 3200, euro: 430 },
+  { en: 'Welcome dinner — makeup & hairstyling', da: 'Velkomstmiddag — makeup og hårstyling', dkk: 3200, euro: 430 },
+  { en: 'Early start · 06:00–06:59', da: 'Tidlig start · kl. 06.00–06.59', dkk: 500, euro: 70 },
+  { en: 'Early start · before 06:00', da: 'Tidlig start · før kl. 06.00', dkk: 750, euro: 100 }
+]
+
+const minimumOnLocationBooking = { dkk: 3200, euro: 430 }
+
+const priceLanguage = computed(() => isDanish.value ? 'da' : 'en')
+const currencyLabel = computed(() => currentCurrency.value === 'dkk' ? 'DKK' : '€')
+
 const makeup = {
   dkk: [
     { title: 'Makeup', price: '1500 dkk' },
@@ -81,31 +91,6 @@ const other = {
   ]
 }
 
-const prices_dk = {
-  dkk: [
-    { title: 'Makeup / Hårstyling', price: '1500 dkk' },
-    { title: 'Makeup og hår', price: '2300 dkk' },
-    { title: 'Brud + 1 brudepige', price: '3400 dkk' },
-    { title: 'Brud + 2 brudepiger', price: '4500 dkk' },
-    { title: 'Brud + 3 brudepiger', price: '5600 dkk' },
-    { title: 'Ankomst før kl. 08:00', price: '300 dkk' },
-    { title: 'Ankomst før kl. 07:00', price: '600 dkk' },
-    { title: 'Områder uden for Storkøbenhavn', price: 'Skriv til mig' },
-    { title: 'Andre byer i Europa', price: 'Skriv til mig' }
-  ],
-  euro: [
-    { title: 'Makeup / Hårstyling', price: '200 €' },
-    { title: 'Makeup og hår', price: '300 €' },
-    { title: 'Brud + 1 brudepige', price: '450 €' },
-    { title: 'Brud + 2 brudepiger', price: '600 €' },
-    { title: 'Brud + 3 brudepiger', price: '750 €' },
-    { title: 'Ankomst før kl. 08:00', price: '40 €' },
-    { title: 'Ankomst før kl. 07:00', price: '80 €' },
-    { title: 'Områder uden for Storkøbenhavn', price: 'Skriv til mig' },
-    { title: 'Andre byer i Europa', price: 'Skriv til mig' }
-  ]
-}
-
 const makeup_dk = {
   dkk: [
     { title: 'Makeup', price: '1500 dkk' },
@@ -132,7 +117,6 @@ const other_dk = {
   ]
 }
 
-const currentPrices = computed(() => isDanish.value ? prices_dk : prices)
 const currentMakeup = computed(() => isDanish.value ? makeup_dk : makeup)
 const currentOther = computed(() => isDanish.value ? other_dk : other)
 const special = computed(() => isDanish.value ? specialOffer_dk : specialOffer)
@@ -149,15 +133,33 @@ const changeCurrency = (currency: Currency) => { currentCurrency.value = currenc
     <p>/</p>
     <p @click="changeCurrency('euro')" :class="{'price__currency_active': currentCurrency === 'euro'}">Euro</p>
   </div>
-  <h2>{{ dict.brides }}</h2>
-  <div class="price-block" v-for="(price, index) in currentPrices[currentCurrency]" :key="index">
-    <p class="price-block__title">{{price.title}}</p>
-    <p class="price-block__price">{{price.price}}</p>
+  <h2>{{ isDanish ? 'Brudekollektion 2027' : 'The Bridal Collection 2027' }}</h2>
+  <div class="price-block price-block_package" v-for="item in bridalPackages" :key="item.title">
+    <div>
+      <p class="price-block__title">{{ item.title }}</p>
+      <p>{{ item[priceLanguage] }}</p>
+      <p v-if="item.note"><em>* {{ item.note[priceLanguage] }}</em></p>
+    </div>
+    <p class="price-block__price">{{ item[currentCurrency] }} {{ currencyLabel }}</p>
   </div>
-  <p class="price__bridal-includes">{{dict.brideIncludes}}</p>
-  <p>{{ dict.eyelashes }}</p>
-  <p>{{dict.touch}}</p>
-  <p>{{dict.transit}}</p>
+  <p class="price__bridal-includes">{{ isDanish
+    ? 'Alle pakker inkluderer videokonsultation, tidsplan for bryllupsmorgenen, The Bridal Prelude, brudemakeup, hårstyling, kunstige vipper, hårpynt, påsætning af slør og hårpynt, Body Glow, et touch-up-kit og et instantfoto. Service på din lokation i København er inkluderet. Med The Voyage foregår stylingen på bryllupsdestinationen.'
+    : 'All packages include a video consultation, wedding morning beauty timeline, The Bridal Prelude, bridal makeup, hairstyling, false lashes, hair accessories, veil and hair accessory placement, Body Glow, a touch-up kit and an instant photograph. On-location service is included within Copenhagen or at your wedding destination with The Voyage.' }}</p>
+  <h2>{{ isDanish ? 'Ekstra bryllupsydelser' : 'Additional Bridal Services' }}</h2>
+  <div class="price-block" v-for="item in bridalServices" :key="item.en">
+    <p class="price-block__title">{{ item[priceLanguage] }}</p>
+    <p class="price-block__price">{{ item[currentCurrency] }} {{ currencyLabel }}</p>
+  </div>
+  <div class="price-block">
+    <p class="price-block__title">{{ isDanish ? 'Transport og ophold' : 'Travel & accommodation' }}</p>
+    <p class="price-block__price">{{ isDanish ? 'Individuelt tilbud' : 'Individual quote' }}</p>
+  </div>
+  <p>{{ isDanish
+    ? 'Makeup og hårstyling til gæster kan kun bookes sammen med en brudepakke.'
+    : 'Guest makeup and hairstyling are available exclusively with a bridal package.' }}</p>
+  <p>{{ isDanish
+    ? 'Minimumspris for en separat aftale på din lokation'
+    : 'Minimum booking for a separate on-location appointment' }} — {{ minimumOnLocationBooking[currentCurrency] }} {{ currencyLabel }}.</p>
   <h2>{{dict.events}}</h2>
   <div class="price-block" v-for="(price, index) in currentMakeup[currentCurrency]" :key="index">
     <p class="price-block__title">{{price.title}}</p>
@@ -181,6 +183,9 @@ const changeCurrency = (currency: Currency) => { currentCurrency.value = currenc
 
 <style scoped lang="scss">
 .price {
+  &__bridal-includes {
+    font-size: 12px;
+  }
   &__about-V{
     margin-bottom: 20px;
     a {
@@ -211,18 +216,23 @@ const changeCurrency = (currency: Currency) => { currentCurrency.value = currenc
     .price-block {
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       margin-bottom: 8px;
+      &_package {
+        margin-bottom: 24px;
+
+        .price-block__title {
+          font-size: 18px;
+          font-weight: 500;
+        }
+      }
       &__price {
+        flex-shrink: 0;
         &_orange {
           color: #efc79b !important;
         }
       }
     }
-  }
-  &__bridal-includes{
-    margin-top: 40px;
-    margin-bottom: 20px;
-    font-size: 20px;
   }
 }
 
