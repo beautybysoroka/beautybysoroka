@@ -23,8 +23,8 @@ for (const file of files.filter(file => file.endsWith('.html'))) {
   assert.equal(alternates.length, 3, `${file}: missing language alternatives`)
   entries.push({ url, alternates })
   if (url.endsWith('/price/')) {
-    assert.ok(html.includes('2300 dkk'), `${file}: prices missing from prerendered HTML`)
-    assert.ok(html.includes(url.includes('/da/') ? 'Brud + 1 brudepige' : 'Bride + 1 Bridesmaid'), `${file}: wrong language`)
+    assert.ok(html.includes('The Grace') && html.includes('3200 DKK'), `${file}: bridal prices missing from prerendered HTML`)
+    assert.ok(html.includes(language === 'da' ? 'Ekstra bryllupsydelser' : 'Additional Bridal Services'), `${file}: wrong price list language`)
   }
 }
 assert.equal(entries.length, 8, 'Expected four public pages in two languages')
