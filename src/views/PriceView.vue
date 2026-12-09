@@ -44,18 +44,6 @@ const minimumOnLocationBooking = { dkk: 3200, euro: 430 }
 const priceLanguage = computed(() => isDanish.value ? 'da' : 'en')
 const currencyLabel = computed(() => currentCurrency.value === 'dkk' ? 'DKK' : '€')
 
-const makeup = {
-  dkk: [
-    { title: 'Makeup', price: '1500 dkk' },
-    { title: 'Hairstyle', price: '1500 dkk' },
-    { title: 'Makeup & hairstyle', price: '2300 dkk' }
-  ],
-  euro: [
-    { title: 'Makeup', price: '200 €' },
-    { title: 'Hairstyle', price: '200 €' },
-    { title: 'Makeup & hairstyle', price: '300 €' }
-  ]
-}
 const specialOffer = {
   dkk: [
     { title: 'Makeup + Hair', price: '1500 dkk' },
@@ -78,47 +66,6 @@ const specialOffer_dk = {
   ]
 }
 
-const other = {
-  dkk: [
-    { title: 'Brows', price: '350 dkk' }
-    /*,
-    { title: 'Eyelashes', price: '250 dkk' }*/
-  ],
-  euro: [
-    { title: 'Brows', price: '45 €' }
-    /*,
-    { title: 'Eyelashes', price: '35 €' }*/
-  ]
-}
-
-const makeup_dk = {
-  dkk: [
-    { title: 'Makeup', price: '1500 dkk' },
-    { title: 'Hårstyling', price: '1500 dkk' },
-    { title: 'Makeup og hår', price: '2300 dkk' }
-  ],
-  euro: [
-    { title: 'Makeup', price: '200 €' },
-    { title: 'Hårstyling', price: '200 €' },
-    { title: 'Makeup og hår', price: '300 €' }
-  ]
-}
-
-const other_dk = {
-  dkk: [
-    { title: 'Bryn', price: '350 dkk' }
-    /*,
-    { title: 'Øjenvipper', price: '250 dkk' }*/
-  ],
-  euro: [
-    { title: 'Bryn', price: '45 €' }
-    /*,
-    { title: 'Øjenvipper', price: '35 €' }*/
-  ]
-}
-
-const currentMakeup = computed(() => isDanish.value ? makeup_dk : makeup)
-const currentOther = computed(() => isDanish.value ? other_dk : other)
 const special = computed(() => isDanish.value ? specialOffer_dk : specialOffer)
 
 
@@ -160,11 +107,6 @@ const changeCurrency = (currency: Currency) => { currentCurrency.value = currenc
   <p>{{ isDanish
     ? 'Minimumspris for en separat aftale på din lokation'
     : 'Minimum booking for a separate on-location appointment' }} — {{ minimumOnLocationBooking[currentCurrency] }} {{ currencyLabel }}.</p>
-  <h2>{{dict.events}}</h2>
-  <div class="price-block" v-for="(price, index) in currentMakeup[currentCurrency]" :key="index">
-    <p class="price-block__title">{{price.title}}</p>
-    <p class="price-block__price">{{price.price}}</p>
-  </div>
   <h2>{{dict.offer}}</h2>
   <p class="price__about-V">{{dict.studio_photo_shoot_with}} <a href="https://www.victoriafotograf.dk/" target="_blank">Victoria fotograf</a>
     {{dict.there_is_a}}</p>
@@ -172,11 +114,6 @@ const changeCurrency = (currency: Currency) => { currentCurrency.value = currenc
     <p class="price-block__title">{{price.title}}</p>
     <a v-if="index === 1" href="https://www.victoriafotograf.dk/investment" target="_blank" class="price-block__price price-block__price_orange">{{price.price}}</a>
     <p v-else class="price-block__title">{{price.price}}</p>
-  </div>
-  <h2>{{ dict.other }}</h2>
-  <div class="price-block" v-for="(price, index) in currentOther[currentCurrency]" :key="index">
-    <p class="price-block__title">{{price.title}}</p>
-    <p class="price-block__price">{{price.price}}</p>
   </div>
 </div>
 </template>

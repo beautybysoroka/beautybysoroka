@@ -79,11 +79,9 @@ export const useDictionaryStore = defineStore('dictionary', () => {
         brides: "Brides",
         commercial: "Commercial",
         brideIncludes: "Bridal package includes:",
-        other: "other",
         eyelashes: "Eyelashes",
         touch: "Touch up kit",
         transit: "Travel to your location",
-        events: "Events",
         offer: "Special offer",
         studio_photo_shoot_with: "Studio photo shoot with",
         there_is_a: "there is a special price:"
@@ -160,11 +158,9 @@ export const useDictionaryStore = defineStore('dictionary', () => {
         brides: "Brude",
         commercial: "Kommercielt",
         brideIncludes: "Brudepakken inkluderer:",
-        other: "andet",
         eyelashes: "Øjenvipper",
         touch: "Touch-up kit",
         transit: "Min transport til dig",
-        events: "Begivenheder",
         offer: "Special offer",
         studio_photo_shoot_with: "Studie fotoshoot med",
         there_is_a: "der er en særlig pris:"

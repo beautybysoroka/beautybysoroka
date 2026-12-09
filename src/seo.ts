@@ -11,8 +11,8 @@ export const pages = {
   },
   price: {
     path: '/price/',
-    en: { title: 'Makeup & Hair Prices in Copenhagen | Beauty by Soroka', heading: 'Makeup & Hair Prices in Copenhagen', description: 'See the 2027 bridal makeup and hairstyling packages in Copenhagen from DKK 3,200, plus wedding add-ons, event styling and a photoshoot offer.' },
-    da: { title: 'Priser på makeup og hår i København | Beauty by Soroka', heading: 'Priser på makeup og hårstyling i København', description: 'Se brudepakker med makeup og hårstyling i København i 2027 fra 3.200 kr. samt ekstra bryllupsydelser, styling til events og et fotoshoot-tilbud.' },
+    en: { title: 'Makeup & Hair Prices in Copenhagen | Beauty by Soroka', heading: 'Makeup & Hair Prices in Copenhagen', description: 'See the 2027 bridal makeup and hairstyling packages in Copenhagen from DKK 3,200, plus wedding add-ons and a photoshoot offer.' },
+    da: { title: 'Priser på makeup og hår i København | Beauty by Soroka', heading: 'Priser på makeup og hårstyling i København', description: 'Se brudepakker med makeup og hårstyling i København i 2027 fra 3.200 kr. samt ekstra bryllupsydelser og et fotoshoot-tilbud.' },
   },
   plan: {
     path: '/plan/',
